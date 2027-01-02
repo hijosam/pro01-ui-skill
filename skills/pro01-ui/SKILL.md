@@ -39,23 +39,32 @@ Una voce che non esiste si segna «non c'è». Una voce che non si capisce dal c
 
 ## Avvio: carica le skill
 
-Prima di leggere il codice della pagina, carica con lo strumento Skill quelle disponibili fra queste. Se una non è installata, prosegui e scrivilo in «Skill usate» nel rapporto.
+Prima di leggere il codice della pagina, carica con lo strumento Skill **tutte** quelle della tabella, nell'ordine. Una skill installata come plugin ha il nome del plugin davanti (per esempio `caveman:caveman`): vale lo stesso. Se una non è installata, prosegui, scrivilo in «Skill usate» nel rapporto e indica la fonte: https://github.com/hijosam/pro01-ui-skill.
+
+Caricarle non allarga l'*Ambito* e non salta la conferma fra le due fasi: ognuna si usa solo per ciò che dice la tabella.
 
 | Skill | A cosa serve qui |
 |---|---|
+| `caveman` | Messaggi brevi in chat durante il lavoro. Il rapporto della fase 1, le domande all'utente e tutto ciò che si scrive nei file restano in italiano normale e completo. |
+| `find-skills` | Solo se la pagina richiede una competenza che nessuna skill qui copre: cerca e proponi. Non si installa nulla senza conferma. |
+| `agent-browser` | Aprire la pagina vera, fotografarla e provarla. Richiede il programma `agent-browser`: se manca, chiedi all'utente se installarlo (`npm i -g agent-browser && agent-browser install`); se non vuole, usa gli altri strumenti disponibili. |
 | `antislop` | Il filtro di base: va caricata prima delle altre `antislop-*`. |
 | `antislop-ui` | Gerarchia, colore, layout, componenti, movimento. |
 | `antislop-human` | Contrasto (ha lo script di controllo), focus visibile, stati, segnali di interazione. |
 | `antislop-layoutmobile` | Telefono, overflow, aree di tocco. |
 | `antislop-copywriting` | Solo i testi dell'interfaccia: titoli, etichette, pulsanti, stati vuoti, messaggi di errore. |
+| `no-ai-slop` | Seconda passata sui testi dell'interfaccia, in modalità «detect» nella fase 1: segnala le formule da IA senza riscriverle. I termini della piattaforma restano. |
 | `web-design-guidelines` | Controllo dei file della pagina contro le Web Interface Guidelines. Si tengono solo le voci su aspetto e interazione. |
 | `frontend-design` | **Solo come metodo**: piano e autocritica contro le soluzioni da template, una sola cosa memorabile con il resto sobrio. Palette, caratteri, raggi e token restano quelli del brief. |
 | `awesome-design-md` | Uno o due riferimenti (`apple` più uno vicino al settore del progetto: `mercury`, `stripe`, `wise`, `linear.app`…). Solo il metodo: colori, caratteri, raggi e ombre restano del brief. |
+| `canvas-design` | **Solo come metodo** per composizione, spazio e cura del dettaglio. Crea file PNG o PDF (locandina, copertina, illustrazione) soltanto se l'utente lo chiede. |
+| `seo-audit` | Solo pagine pubbliche: ciò che si vede nella pagina, cioè titoli, ordine delle intestazioni, testi, testo alternativo delle immagini, link interni. |
+| `ai-seo` | Solo pagine pubbliche: testi e struttura chiari e citabili dalle ricerche con IA. |
 
 ## Fase 1 — Analisi (niente modifiche al codice)
 
 1. **Leggi la parte visiva della pagina**: la pagina, i suoi componenti, gli stili e i token che usa. Fatto quando sai nominare ogni componente visibile e ogni stato che può mostrare.
-2. **Guarda la pagina vera.** Avvia l'app con la skill `run` e fotografala su computer (1440px), tablet (768px) e telefono (390px), negli stati principali: con dati, vuota, in caricamento, con errore, con un pannello aperto; in chiaro e in scuro se ci sono entrambi. Fotografa anche una o due pagine vicine: servono per la coerenza. Prima di salvare o eliminare qualcosa controlla a quale database è collegata l'app: su quello di produzione solo letture. Se la pagina chiede l'accesso e non hai un account di prova, chiedi le credenziali all'utente una volta; se non le dà, prosegui senza foto e scrivi nel rapporto che l'analisi viene solo dal codice.
+2. **Guarda la pagina vera.** Avvia l'app con la skill `run` e, con `agent-browser` se è disponibile, fotografala su computer (1440px), tablet (768px) e telefono (390px), negli stati principali: con dati, vuota, in caricamento, con errore, con un pannello aperto; in chiaro e in scuro se ci sono entrambi. Fotografa anche una o due pagine vicine: servono per la coerenza. Prima di salvare o eliminare qualcosa controlla a quale database è collegata l'app: su quello di produzione solo letture. Se la pagina chiede l'accesso e non hai un account di prova, chiedi le credenziali all'utente una volta; se non le dà, prosegui senza foto e scrivi nel rapporto che l'analisi viene solo dal codice.
 3. **Applica i controlli visivi** della sezione qui sotto, sulle foto e sul codice.
 4. **Scrivi l'analisi**, dai punti più gravi ai minori:
    - **Giudizio in breve** — due o tre frasi: cosa funziona, cosa la fa sembrare poco curata, qual è l'intervento che cambia di più.
@@ -83,6 +92,7 @@ Applicali tutti. Scrivi «nessun problema» per quelli che passano e «non si ap
 - **Movimento**: breve e con uno scopo, coerente nelle durate, rispettoso di `prefers-reduced-motion`; niente salti del layout.
 - **Telefono e tablet**: nessuno scorrimento orizzontale, aree di tocco di almeno 44px, azione principale raggiungibile, pannelli e menu adatti allo schermo, aree sicure.
 - **Testi dell'interfaccia**: brevi, nella lingua e con i termini della piattaforma; i pulsanti dicono cosa succede.
+- **SEO visibile** (solo pagine pubbliche): un solo titolo principale, intestazioni in ordine, testo alternativo, link che dicono dove portano, risposte chiare in testa alle sezioni. Sitemap, robots, canonical, dati strutturati e velocità vanno in «Fuori ambito».
 - **Coerenza**: confronto con le pagine vicine fotografate al passo 2.
 - **Segni da template**: gradienti, emoji, riquadri tutti uguali, decorazioni senza funzione.
 
